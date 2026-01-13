@@ -321,12 +321,7 @@ if submitted:
 
     # Clip age to min=33 for OOD (young = low risk in data)
     if age_years < 33:
-        st.warning(f"Age {age_years} below data range (33+). Using 33 for prediction—youth typically have low risk!")
         features_df['age_years'] = 33
-
-    # Tip for active (key low-risk factor)
-    if active == 0:
-        st.info("💡 Tip: Check 'Physical Activity'—regular exercise significantly lowers risk!")
 
     # BMI
     features_df['bmi'] = features_df['weight'] / ((features_df['height'] / 100) ** 2)
@@ -356,11 +351,6 @@ if submitted:
     for col in cat_cols:
         if col in features_df.columns:
             features_df[col] = features_df[col].astype(int)
-
-    # Debug (remove after testing)
-    if features_df.isnull().any().any():
-        st.error("NaN in features!")
-    st.write("Debug features:", features_df.iloc[0].to_dict())
 
     # Predict with RF model
     prediction = model.predict(features_df)[0]
